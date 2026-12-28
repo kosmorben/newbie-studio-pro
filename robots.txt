@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://kosmorben.github.io/newbie-studio-pro/sitemap.xml

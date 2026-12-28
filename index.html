@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Newbie Studio Pro — Roscón de Reyes: Rosco A-Z</title>
+  <meta name="description" content="Newbie Studio Pro: estudio indie español. Descarga gratis Roscón de Reyes: Rosco A-Z en Google Play." />
+  <style>
+    :root {
+      --card: rgba(12, 34, 23, 0.84);
+      --card-border: rgba(255, 208, 75, 0.38);
+      --gold: #ffd04b;
+      --gold-dark: #d99b18;
+      --text: #f7f9f5;
+      --muted: #cddbd2;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      color: var(--text);
+      line-height: 1.6;
+      min-height: 100vh;
+      background:
+        linear-gradient(rgba(7, 20, 14, 0.58), rgba(7, 20, 14, 0.78)),
+        url("img/christmas_bg.webp") center/cover fixed no-repeat;
+    }
+    a { color: inherit; text-decoration: none; }
+    .container { max-width: 1060px; margin: 0 auto; padding: 0 20px; }
+
+    header {
+      padding: 18px 0;
+      background: rgba(8, 22, 15, 0.72);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid rgba(255,255,255,0.1);
+    }
+    .nav { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+    .brand { font-size: 1.4rem; font-weight: 800; color: var(--gold); }
+    .nav-links { display: flex; gap: 22px; font-size: 0.95rem; color: var(--muted); }
+    .nav-links a:hover { color: var(--gold); }
+
+    .hero { text-align: center; padding: 56px 0 36px; }
+    .badge {
+      display: inline-block; padding: 6px 16px; border-radius: 999px;
+      background: rgba(255, 208, 75, 0.18); border: 1px solid var(--card-border);
+      color: var(--gold); font-size: 0.85rem; font-weight: 700; margin-bottom: 14px;
+    }
+    .hero h1 {
+      font-size: clamp(2rem, 5vw, 3.1rem); line-height: 1.15; margin-bottom: 12px;
+      text-shadow: 0 3px 16px rgba(0,0,0,0.7);
+    }
+    .hero p {
+      max-width: 640px; margin: 0 auto; color: var(--muted); font-size: 1.08rem;
+      text-shadow: 0 2px 10px rgba(0,0,0,0.7);
+    }
+
+    .featured {
+      background: var(--card);
+      backdrop-filter: blur(10px);
+      border: 1px solid var(--card-border);
+      border-radius: 24px; padding: 32px;
+      display: grid; grid-template-columns: auto 1fr; gap: 30px; align-items: center;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+    }
+    .app-icon {
+      width: 150px; height: 150px; border-radius: 30px;
+      border: 3px solid var(--gold); box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+      object-fit: cover; display: block; margin: 0 auto;
+    }
+    .featured h2 { font-size: 2rem; color: var(--gold); margin-bottom: 10px; }
+    .featured p { color: var(--muted); margin-bottom: 18px; }
+    .tags { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 22px; }
+    .tag {
+      background: rgba(255,255,255,0.09); padding: 5px 13px;
+      border-radius: 999px; font-size: 0.85rem;
+    }
+    .btn-row { display: flex; flex-wrap: wrap; gap: 12px; }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--gold), var(--gold-dark));
+      color: #161616; font-weight: 800; padding: 14px 24px;
+      border-radius: 14px; display: inline-flex; align-items: center;
+    }
+    .btn-secondary {
+      background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.2);
+      color: var(--text); font-weight: 600; padding: 14px 20px; border-radius: 14px;
+    }
+    .btn-primary:hover { filter: brightness(1.07); }
+    .btn-secondary:hover { border-color: var(--gold); }
+
+    /* Screenshots Gallery */
+    .section { padding: 48px 0 16px; }
+    .section-title {
+      font-size: 1.55rem; margin-bottom: 18px; color: var(--gold);
+      text-shadow: 0 2px 10px rgba(0,0,0,0.7);
+    }
+    .gallery {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 18px;
+    }
+    .shot-card {
+      background: var(--card); border: 1px solid rgba(255,255,255,0.14);
+      border-radius: 18px; padding: 12px; text-align: center;
+      transition: transform 0.2s, border-color 0.2s; cursor: pointer;
+    }
+    .shot-card:hover { transform: translateY(-4px); border-color: var(--gold); }
+    .shot-card img {
+      width: 100%; border-radius: 12px; display: block; margin-bottom: 10px;
+    }
+    .shot-card span { font-size: 0.92rem; font-weight: 600; color: var(--muted); }
+
+    /* Upcoming */
+    .grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 18px;
+    }
+    .card {
+      background: var(--card); backdrop-filter: blur(8px);
+      border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 18px; padding: 22px;
+    }
+    .card h3 { margin-bottom: 8px; font-size: 1.15rem; color: var(--gold); }
+    .card p { color: var(--muted); font-size: 0.95rem; }
+
+    footer {
+      margin-top: 48px;
+      background: rgba(8, 22, 15, 0.8);
+      border-top: 1px solid rgba(255,255,255,0.1);
+      padding: 26px 0 36px; text-align: center; color: var(--muted); font-size: 0.9rem;
+    }
+    footer a { color: var(--gold); }
+
+    @media (max-width: 760px) {
+      .featured { grid-template-columns: 1fr; text-align: center; }
+      .tags, .btn-row { justify-content: center; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <div class="brand">Newbie Studio Pro</div>
+      <nav class="nav-links">
+        <a href="#juegos">Juego</a>
+        <a href="#capturas">Capturas</a>
+        <a href="#novedades">Novedades</a>
+        <a href="#contacto">Contacto</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <span class="badge">Estudio Indie Español</span>
+      <h1>Juegos hechos para disfrutar en familia</h1>
+      <p>Web oficial de Newbie Studio Pro. Descubre nuestros juegos para Android, vídeos y próximas novedades.</p>
+    </section>
+
+    <section id="juegos" class="featured">
+      <div>
+        <img class="app-icon" src="img/ic_launcher.png" alt="Icono Roscón de Reyes: Rosco A-Z" />
+      </div>
+      <div>
+        <h2>Roscón de Reyes: Rosco A-Z</h2>
+        <p>¡Responde con tu propia voz de la A a la Z, encuentra la Figurita del Rey y cuidado con el Haba! Juega solo, en el mismo móvil o en duelos Online 1 vs 1.</p>
+        <div class="tags">
+          <span class="tag">Control por voz</span>
+          <span class="tag">Solo y 2 Jugadores</span>
+          <span class="tag">Online 1 vs 1</span>
+          <span class="tag">100% Gratis</span>
+        </div>
+        <div class="btn-row">
+          <a class="btn-primary" href="https://play.google.com/store/apps/details?id=com.roscondereyes.app" target="_blank">Descargar en Google Play</a>
+          <a class="btn-secondary" href="https://www.youtube.com/shorts/d2hZukA6HD8" target="_blank">Ver vídeo en YouTube</a>
+          <a class="btn-secondary" href="https://www.tiktok.com/@newbieprostudio" target="_blank">TikTok</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="capturas" class="section">
+      <h2 class="section-title">Así es el juego por dentro</h2>
+      <div class="gallery">
+        <div class="shot-card">
+          <img src="img/2_inicio.png" alt="Pantalla de inicio" />
+          <span>Elige modo de juego</span>
+        </div>
+        <div class="shot-card">
+          <img src="img/1_juego_rosco.png" alt="Rosco A-Z" />
+          <span>Responde con tu voz</span>
+        </div>
+        <div class="shot-card">
+          <img src="img/5_ruleta_diaria.png" alt="Ruleta diaria" />
+          <span>Ruleta diaria de premios</span>
+        </div>
+        <div class="shot-card">
+          <img src="img/4_pantalla_final.png" alt="Pantalla final" />
+          <span>Resultados y revancha</span>
+        </div>
+      </div>
+    </section>
+
+    <section id="novedades" class="section">
+      <h2 class="section-title">Próximas cositas y actualizaciones</h2>
+      <div class="grid">
+        <div class="card">
+          <h3>Vídeos y retos diarios</h3>
+          <p>Síguenos en TikTok y YouTube Shorts para ver partidas rápidas, retos de palabras y novedades del juego.</p>
+        </div>
+        <div class="card">
+          <h3>Nuevas actualizaciones</h3>
+          <p>Seguimos mejorando Roscón de Reyes: Rosco A-Z con más preguntas y detalles para jugar en familia.</p>
+        </div>
+        <div class="card">
+          <h3>Próximos proyectos</h3>
+          <p>Espacio reservado para los próximos juegos y apps de Newbie Studio Pro.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="contacto">
+    <div class="container">
+      <p>© 2027 Newbie Studio Pro · Contacto: <a href="mailto:newbiestudiopro@gmail.com">newbiestudiopro@gmail.com</a></p>
+      <p style="margin-top:6px;"><a href="https://roscon-de-reyes.onrender.com/privacidad" target="_blank">Política de Privacidad</a></p>
+    </div>
+  </footer>
+</body>
+</html>
